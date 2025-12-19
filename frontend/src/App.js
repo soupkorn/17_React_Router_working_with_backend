@@ -28,11 +28,13 @@ import EventDetailPage from "./Pages/EventDetailPage";
 import EventsPage, { loader as eventsLoader } from "./Pages/EventsPage";
 import RootLayout from "./Pages/RootLayout";
 import EventRootLayout from "./Pages/EventRootLayout";
+import ErrorPage from "./Pages/ErrorPage";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <RootLayout />,
+    errorElement: <ErrorPage />,
     children: [
       { index: true, element: <HomePage /> },
       {
