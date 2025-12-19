@@ -30,9 +30,10 @@ import EventDetailPage, {
 } from "./Pages/EventDetailPage";
 import EventsPage, { loader as eventsLoader } from "./Pages/EventsPage";
 import RootLayout from "./Pages/RootLayout";
-import EventRootLayout from "./Pages/EventRootLayout";
+import EventsRootLayout from "./Pages/EventsRootLayout";
 import ErrorPage from "./Pages/ErrorPage";
 import { action as manipulateEventAction } from "./components/EventForm";
+import NewsletterPage, { action as newsletterAction } from "./Pages/Newsletter";
 
 const router = createBrowserRouter([
   {
@@ -43,7 +44,7 @@ const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       {
         path: "events",
-        element: <EventRootLayout />,
+        element: <EventsRootLayout />,
         children: [
           {
             index: true,
@@ -73,6 +74,11 @@ const router = createBrowserRouter([
             action: manipulateEventAction,
           },
         ],
+      },
+      {
+        path: "newsletter",
+        element: <NewsletterPage />,
+        action: newsletterAction,
       },
     ],
   },
