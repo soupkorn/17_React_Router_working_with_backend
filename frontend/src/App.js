@@ -23,7 +23,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import HomePage from "./Pages/HomePage";
 import EditEventPage from "./Pages/EditEventPage";
-import NewEventPage from "./Pages/NewEventPage";
+import NewEventPage, { action as newEventAction } from "./Pages/NewEventPage";
 import EventDetailPage, {
   loader as eventDetailLoader,
 } from "./Pages/EventDetailPage";
@@ -60,7 +60,7 @@ const router = createBrowserRouter([
               { path: "edit", element: <EditEventPage /> },
             ],
           },
-          { path: "new", element: <NewEventPage /> },
+          { path: "new", element: <NewEventPage />, action: newEventAction },
         ],
       },
     ],
