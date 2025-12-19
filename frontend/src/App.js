@@ -26,6 +26,7 @@ import EditEventPage from "./Pages/EditEventPage";
 import NewEventPage, { action as newEventAction } from "./Pages/NewEventPage";
 import EventDetailPage, {
   loader as eventDetailLoader,
+  action as deleteEventAction,
 } from "./Pages/EventDetailPage";
 import EventsPage, { loader as eventsLoader } from "./Pages/EventsPage";
 import RootLayout from "./Pages/RootLayout";
@@ -56,6 +57,7 @@ const router = createBrowserRouter([
               {
                 index: true,
                 element: <EventDetailPage />,
+                action: deleteEventAction,
               },
               { path: "edit", element: <EditEventPage /> },
             ],
