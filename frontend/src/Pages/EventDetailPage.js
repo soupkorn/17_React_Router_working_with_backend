@@ -1,13 +1,9 @@
-import { useLoaderData } from "react-router-dom";
+import { useRouteLoaderData } from "react-router-dom";
 import EventItem from "../components/EventItem";
 
 export default function EventDetailPage() {
-  const data = useLoaderData();
-  return (
-    <>
-      <EventItem event={data.event} />
-    </>
-  );
+  const data = useRouteLoaderData("event-detail");
+  return <EventItem event={data.event} />;
 }
 
 export async function loader({ request, params }) {
