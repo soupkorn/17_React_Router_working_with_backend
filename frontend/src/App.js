@@ -25,7 +25,7 @@ import HomePage from "./Pages/HomePage";
 import EditEventPage from "./Pages/EditEventPage";
 import NewEventPage from "./Pages/NewEventPage";
 import EventDetailPage from "./Pages/EventDetailPage";
-import EventsPage from "./Pages/EventsPage";
+import EventsPage, { loader as eventsLoader } from "./Pages/EventsPage";
 import RootLayout from "./Pages/RootLayout";
 import EventRootLayout from "./Pages/EventRootLayout";
 
@@ -42,16 +42,7 @@ const router = createBrowserRouter([
           {
             index: true,
             element: <EventsPage />,
-            loader: async () => {
-              const response = await fetch("http://localhost:8080/events");
-
-              if (!response.ok) {
-                //...
-              } else {
-                const resData = await response.json();
-                return resData.events;
-              }
-            },
+            loader: eventsLoader,
           },
           { path: ":eventId", element: <EventDetailPage /> },
           { path: "new", element: <NewEventPage /> },
