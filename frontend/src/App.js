@@ -23,7 +23,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import HomePage from "./Pages/HomePage";
 import EditEventPage from "./Pages/EditEventPage";
-import NewEventPage, { action as newEventAction } from "./Pages/NewEventPage";
+import NewEventPage from "./Pages/NewEventPage";
 import EventDetailPage, {
   loader as eventDetailLoader,
   action as deleteEventAction,
@@ -32,6 +32,7 @@ import EventsPage, { loader as eventsLoader } from "./Pages/EventsPage";
 import RootLayout from "./Pages/RootLayout";
 import EventRootLayout from "./Pages/EventRootLayout";
 import ErrorPage from "./Pages/ErrorPage";
+import { action as manipulateEventAction } from "./components/EventForm";
 
 const router = createBrowserRouter([
   {
@@ -59,10 +60,18 @@ const router = createBrowserRouter([
                 element: <EventDetailPage />,
                 action: deleteEventAction,
               },
-              { path: "edit", element: <EditEventPage /> },
+              {
+                path: "edit",
+                element: <EditEventPage />,
+                action: manipulateEventAction,
+              },
             ],
           },
-          { path: "new", element: <NewEventPage />, action: newEventAction },
+          {
+            path: "new",
+            element: <NewEventPage />,
+            action: manipulateEventAction,
+          },
         ],
       },
     ],

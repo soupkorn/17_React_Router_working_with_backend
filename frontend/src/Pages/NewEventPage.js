@@ -2,7 +2,7 @@ import { redirect } from "react-router-dom";
 import EventForm from "../components/EventForm";
 
 export default function NewEventPage() {
-  return <EventForm />;
+  return <EventForm method="poast" />;
 }
 
 export async function action({ request, params }) {
